@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Security -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://* wss://*;" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- SEO Meta Tags -->
+  <title>Johnny Santa ($SINTA) — The Official Meme Coin on Solana</title>
+  <meta name="description"
+    content="Johnny Santa is here. $SINTA is NOT messing around. Official Pump.fun launch on Solana. Verify the mint, buy $SINTA, join the naughty list." />
+  <meta name="keywords" content="Johnny Santa, SINTA, Solana, meme coin, Pump.fun, crypto" />
+  <meta name="author" content="Johnny Santa" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Johnny Santa ($SINTA) — Official Solana Meme Coin" />
+  <meta property="og:description"
+    content="Johnny Santa is here. $SINTA is NOT messing around. Official Pump.fun launch." />
+  <meta property="og:image" content="/og-image.png" />
+  <meta property="og:url" content="https://johnnysanta.xyz" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Johnny Santa ($SINTA)" />
+  <meta name="twitter:description" content="Johnny Santa is here. $SINTA is NOT messing around." />
+  <meta name="twitter:image" content="/og-image.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <!-- Snow Effect Container -->
+  <div class="snow-container" id="snow-container"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="header__logo">
+        <img src="/johnny-santa-logo.jpg" alt="Johnny Santa" class="header__logo-img" />
+        <span class="header__logo-text">JOHNNY SANTA</span>
+      </a>
+
+      <nav class="header__nav" id="nav">
+        <a href="#trend" class="header__nav-link">Trend</a>
+        <a href="#memes" class="header__nav-link">Memes</a>
+        <a href="#how-to-buy" class="header__nav-link">How to Buy</a>
+        <a href="#community" class="header__nav-link">Community</a>
+        <a href="#faq" class="header__nav-link">FAQ</a>
+      </nav>
+
+      <a href="#" class="btn btn--primary header__cta" id="header-buy-btn">
+        Buy on Pump.fun
+      </a>
+
+      <button class="btn btn--icon header__mobile-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav" id="mobile-nav">
+    <nav class="mobile-nav__content">
+      <a href="#trend" class="mobile-nav__link">Trend</a>
+      <a href="#memes" class="mobile-nav__link">Memes</a>
+      <a href="#how-to-buy" class="mobile-nav__link">How to Buy</a>
+      <a href="#community" class="mobile-nav__link">Community</a>
+      <a href="#faq" class="mobile-nav__link">FAQ</a>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="container hero__content">
+      <span class="hero__badge animate-fade-in">
+        🔥 Now Live on Pump.fun
+      </span>
+
+      <h1 class="hero__headline animate-fade-in-up delay-1">
+        <span class="text-gradient">JOHNNY SANTA IS HERE.</span><br />
+        <span>$SINTA IS NOT.</span>
+      </h1>
+
+      <p class="hero__subhead animate-fade-in-up delay-2">
+        He sees you when you're trading. He knows when you're awake.<br />
+        <strong>Official mint below. Don't get rugged by fakes.</strong>
+      </p>
+
+      <div class="hero__mint-card animate-fade-in-up delay-3">
+        <p class="hero__mint-label">Official Mint Address (Solana)</p>
+        <p class="hero__mint-address hero__mint-address--full" id="mint-address-full"></p>
+        <p class="hero__mint-address hero__mint-address--short" id="mint-address-short"></p>
+
+        <div class="hero__mint-actions">
+          <button class="btn btn--secondary btn--small" id="copy-mint-btn">
+            📋 Copy Mint
+          </button>
+          <a href="#" class="btn btn--ghost btn--small" id="solscan-link" target="_blank" rel="noopener noreferrer">
+            🔍 View on Solscan
+          </a>
+        </div>
+
+        <p class="hero__anti-scam">
+          ⚠️ If the mint doesn't match, it's not $SINTA.
+        </p>
+      </div>
+
+      <div class="hero__ctas animate-fade-in-up delay-4">
+        <a href="#" class="btn btn--primary" id="hero-buy-btn">
+          🎅 Buy on Pump.fun
+        </a>
+        <a href="#" class="btn btn--secondary" id="hero-x-btn" target="_blank" rel="noopener noreferrer">
+          𝕏 Follow on X
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trend/Chart Section -->
+  <section class="chart-section" id="trend">
+    <div class="container">
+      <div class="chart__header">
+        <h2 class="animate-fade-in-up">Live Trend</h2>
+        <p class="text-muted animate-fade-in-up delay-1">Track $SINTA in real-time</p>
+      </div>
+
+      <div class="chart__embed-wrapper animate-fade-in-up delay-2">
+        <div class="chart__fallback" id="chart-fallback">
+          <p class="chart__fallback-icon">📈</p>
+          <p class="chart__fallback-text">
+            Chart embed coming soon. Use the links below to track $SINTA.
+          </p>
+          <div class="chart__links">
+            <a href="#" class="btn btn--primary" id="chart-pump-link" target="_blank" rel="noopener noreferrer">
+              View on Pump.fun
+            </a>
+            <a href="#" class="btn btn--secondary" id="chart-birdeye-link" target="_blank" rel="noopener noreferrer">
+              View on Birdeye
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart__stats animate-fade-in-up delay-3">
+        <div class="chart__stat">
+          <p class="chart__stat-value" id="stat-price">—</p>
+          <p class="chart__stat-label">Price</p>
+        </div>
+        <div class="chart__stat">
+          <p class="chart__stat-value" id="stat-change">—</p>
+          <p class="chart__stat-label">24h Change</p>
+        </div>
+        <div class="chart__stat">
+          <p class="chart__stat-value" id="stat-volume">—</p>
+          <p class="chart__stat-label">Volume</p>
+        </div>
+        <div class="chart__stat">
+          <p class="chart__stat-value" id="stat-holders">—</p>
+          <p class="chart__stat-label">Holders</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meme Gallery -->
+  <section class="memes" id="memes">
+    <div class="container">
+      <div class="memes__header">
+        <h2 class="animate-fade-in-up">Meme Vault</h2>
+        <p class="text-muted animate-fade-in-up delay-1">Download. Post. Spread the festivity.</p>
+      </div>
+
+      <div class="memes__grid" id="meme-grid">
+        <!-- Memes will be injected here -->
+      </div>
+
+      <div class="memes__placeholder" id="memes-placeholder">
+        <p class="text-muted text-center">
+          🎅 Meme gallery loading...<br />
+          <small>Add your meme images to /public/memes/</small>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox__content">
+      <button class="btn btn--ghost lightbox__close" id="lightbox-close">✕</button>
+      <img src="" alt="Meme" class="lightbox__image" id="lightbox-image" />
+      <div class="lightbox__actions">
+        <button class="btn btn--primary btn--small" id="lightbox-download">
+          📥 Download
+        </button>
+        <button class="btn btn--secondary btn--small" id="lightbox-share">
+          𝕏 Post to X
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to Buy -->
+  <section class="how-to-buy" id="how-to-buy">
+    <div class="container">
+      <div class="how-to-buy__header">
+        <h2 class="animate-fade-in-up">How to Get on the List</h2>
+        <p class="text-muted animate-fade-in-up delay-1">5 steps to $SINTA glory</p>
+      </div>
+
+      <div class="steps">
+        <div class="step animate-fade-in-up delay-1">
+          <div class="step__number">1</div>
+          <h3 class="step__title">Get a Wallet</h3>
+          <p class="step__desc">Install Phantom or Solflare browser extension</p>
+        </div>
+
+        <div class="step animate-fade-in-up delay-2">
+          <div class="step__number">2</div>
+          <h3 class="step__title">Get SOL</h3>
+          <p class="step__desc">Buy SOL on any exchange and send to your wallet</p>
+        </div>
+
+        <div class="step animate-fade-in-up delay-3">
+          <div class="step__number">3</div>
+          <h3 class="step__title">Go to Pump.fun</h3>
+          <p class="step__desc">Open the official $SINTA page (link below)</p>
+        </div>
+
+        <div class="step animate-fade-in-up delay-4">
+          <div class="step__number">4</div>
+          <h3 class="step__title">Verify Mint</h3>
+          <p class="step__desc">Make sure the mint address matches this site</p>
+        </div>
+
+        <div class="step animate-fade-in-up delay-5">
+          <div class="step__number">5</div>
+          <h3 class="step__title">Buy $SINTA</h3>
+          <p class="step__desc">Connect wallet, enter amount, confirm. Done!</p>
+        </div>
+      </div>
+
+      <div class="how-to-buy__footer">
+        <a href="#" class="btn btn--primary" id="htb-buy-btn">
+          🎅 Buy on Pump.fun
+        </a>
+
+        <div class="how-to-buy__mint-reminder">
+          <p class="hero__mint-label">Official Mint (verify before buying!)</p>
+          <p class="hero__mint-address" id="htb-mint-address"></p>
+          <button class="btn btn--secondary btn--small" id="htb-copy-btn" style="margin-top: 0.75rem;">
+            📋 Copy Mint
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community -->
+  <section class="community" id="community">
+    <div class="container">
+      <div class="community__header">
+        <h2 class="animate-fade-in-up">Join the Naughty List</h2>
+        <p class="text-muted animate-fade-in-up delay-1">Follow, share, spread the word</p>
+      </div>
+
+      <div class="community__links animate-fade-in-up delay-2">
+        <a href="#" class="community__link" id="community-x-link" target="_blank" rel="noopener noreferrer">
+          <span class="community__link-icon">𝕏</span>
+          <span>Follow on X</span>
+        </a>
+        <a href="#" class="community__link" id="community-telegram-link" target="_blank" rel="noopener noreferrer"
+          style="display: none;">
+          <span class="community__link-icon">✈️</span>
+          <span>Join Telegram</span>
+        </a>
+        <a href="#" class="community__link" id="community-discord-link" target="_blank" rel="noopener noreferrer"
+          style="display: none;">
+          <span class="community__link-icon">💬</span>
+          <span>Join Discord</span>
+        </a>
+      </div>
+
+      <!-- Verified Links Box -->
+      <div class="verified-links animate-fade-in-up delay-3">
+        <h3 class="verified-links__title">
+          ✅ Official Verified Links
+        </h3>
+        <div class="verified-links__list">
+          <div class="verified-links__item">
+            <span class="verified-links__label">Pump.fun</span>
+            <a href="#" class="verified-links__value link-animated" id="verified-pump" target="_blank"
+              rel="noopener noreferrer">pump.fun/token/...</a>
+          </div>
+          <div class="verified-links__item">
+            <span class="verified-links__label">Mint</span>
+            <span class="verified-links__value" id="verified-mint">...</span>
+          </div>
+          <div class="verified-links__item">
+            <span class="verified-links__label">Solscan</span>
+            <a href="#" class="verified-links__value link-animated" id="verified-solscan" target="_blank"
+              rel="noopener noreferrer">solscan.io/token/...</a>
+          </div>
+          <div class="verified-links__item">
+            <span class="verified-links__label">X (Twitter)</span>
+            <a href="#" class="verified-links__value link-animated" id="verified-x" target="_blank"
+              rel="noopener noreferrer">@...</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copy Pack Button -->
+      <div style="margin-top: 2rem;">
+        <button class="btn btn--secondary" id="open-copy-pack">
+          📦 Get Copy Pack (Share Bundle)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Copy Pack Modal -->
+  <div class="copy-pack-modal" id="copy-pack-modal">
+    <div class="copy-pack">
+      <div class="copy-pack__title">
+        <h3>📦 Copy Pack</h3>
+        <button class="btn btn--ghost" id="close-copy-pack">✕</button>
+      </div>
+      <pre class="copy-pack__content" id="copy-pack-content"></pre>
+      <div class="copy-pack__actions">
+        <button class="btn btn--primary" id="copy-pack-btn">
+          📋 Copy All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="faq__header">
+        <h2 class="animate-fade-in-up">Frequently Asked</h2>
+        <p class="text-muted animate-fade-in-up delay-1">Everything you need to know</p>
+      </div>
+
+      <div class="faq__list" id="faq-list">
+        <div class="faq__item">
+          <button class="faq__question">
+            What's the official mint address?
+            <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-content">
+              The official $SINTA mint address is displayed at the top of this page and in the footer. Always verify the
+              mint matches before buying. If it doesn't match, it's a scam.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question">
+            Where do I buy $SINTA?
+            <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-content">
+              $SINTA is available on <a href="#" id="faq-pump-link">Pump.fun</a>. After graduation, it may also be
+              available on Raydium and other Solana DEXs.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question">
+            How do I avoid fake $SINTA?
+            <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-content">
+              <strong>Always verify the mint address!</strong> Use only the links on this official website. Check that
+              the mint address on Pump.fun matches the one shown here. Scammers create copycat tokens — stay safe.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question">
+            Is this financial advice?
+            <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-content">
+              <strong>No.</strong> $SINTA is a meme coin for entertainment purposes only. Cryptocurrency is highly
+              volatile and risky. Never invest more than you can afford to lose. Do your own research.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question">
+            What chain is $SINTA on?
+            <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-content">
+              $SINTA is on <strong>Solana</strong>. You'll need SOL in a Solana-compatible wallet (like Phantom or
+              Solflare) to buy.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <img src="/johnny-santa-logo.jpg" alt="Johnny Santa" class="footer__logo-img" />
+            <span>JOHNNY SANTA</span>
+          </div>
+          <p class="footer__mint" id="footer-mint"></p>
+          <div class="footer__links">
+            <a href="#" class="btn btn--ghost btn--small" id="footer-pump-link" target="_blank"
+              rel="noopener noreferrer">Pump.fun</a>
+            <a href="#" class="btn btn--ghost btn--small" id="footer-solscan-link" target="_blank"
+              rel="noopener noreferrer">Solscan</a>
+            <a href="#" class="btn btn--ghost btn--small" id="footer-x-link" target="_blank"
+              rel="noopener noreferrer">X</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__section-title">Navigation</h4>
+          <nav class="footer__nav">
+            <a href="#trend" class="footer__nav-link">Trend</a>
+            <a href="#memes" class="footer__nav-link">Memes</a>
+            <a href="#how-to-buy" class="footer__nav-link">How to Buy</a>
+            <a href="#community" class="footer__nav-link">Community</a>
+            <a href="#faq" class="footer__nav-link">FAQ</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4 class="footer__section-title">Anti-Scam</h4>
+          <nav class="footer__nav">
+            <button class="footer__nav-link" id="footer-copy-mint">📋 Copy Mint Address</button>
+            <a href="#" class="footer__nav-link" id="footer-verify-solscan" target="_blank" rel="noopener noreferrer">🔍
+              Verify on
+              Solscan</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer__disclaimer">
+        <p>
+          <strong>Disclaimer:</strong> $SINTA is a meme coin for entertainment purposes only. This is not financial
+          advice. Cryptocurrency investments are highly volatile and risky. Never invest more than you can afford to
+          lose.
+        </p>
+        <p style="margin-top: 0.5rem;">
+          ⚠️ Beware of impostors. Always verify the mint address matches this official site before buying.
+        </p>
+        <p style="margin-top: 1rem; opacity: 0.6;">
+          © 2024 Johnny Santa. All rights reserved. | <button id="naughty-mode-toggle"
+            style="background:none;border:none;color:inherit;cursor:pointer;text-decoration:underline;">🎄</button>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Floating CTA -->
+  <div class="mobile-cta">
+    <a href="#" class="btn btn--primary" id="mobile-buy-btn">
+      🎅 Buy on Pump.fun
+    </a>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
